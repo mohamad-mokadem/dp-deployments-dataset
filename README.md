@@ -1,6 +1,6 @@
 # Disclosure in Real-World Differential Privacy Deployments: Dataset and Registry Entries
 
-This is the dataset behind my paper, *Disclosure in Real-World Differential Privacy Deployments: A Checked Dataset and Comparison with the Public Registry*. I wrote it as a graduate student at Northeastern University, for the course CY7790: Special Topics in Security and Privacy.
+This is the dataset behind my paper, *Disclosure in Real-World Differential Privacy Deployments: A Checked Dataset and Comparison with the Public Registry*. 
 
 Many organizations say they protect people's data with differential privacy (DP), but they don't always explain how. In this project, I checked how much 78 real DP deployments actually share about themselves, using the three tiers of the public [DP Deployments Registry](https://registry.opendp.org/deployments-registry/).
 
@@ -15,7 +15,7 @@ Many organizations say they protect people's data with differential privacy (DP)
 | File | What it is |
 |---|---|
 | [`data/deployments.csv`](data/deployments.csv) | **The main dataset:** 78 DP deployments, one per row |
-| [`data/dp-deployments-dataset.xlsx`](data/dp-deployments-dataset.xlsx) | The same dataset as an Excel file (download it to open). It also has a summary, the column guide, my sources, 10 government agencies where I couldn't find a public DP deployment, and the registry entries I checked but left out, with my reasons |
+| [`data/dp-deployments-dataset.xlsx`](data/dp-deployments-dataset.xlsx) | The same dataset as an Excel file. It also has a summary, the column guide, my sources, 10 government agencies where I couldn't find a public DP deployment, and the registry entries I checked but left out, with my reasons |
 | [`data/column-guide.md`](data/column-guide.md) | What each column means |
 | [`registry-entries.md`](registry-entries.md) | **My draft entries for 15 deployments** that aren't in the registry yet but already share enough for Tier 2 or Tier 3 |
 
