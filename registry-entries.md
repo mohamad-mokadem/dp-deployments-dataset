@@ -1,6 +1,6 @@
 # Registry entries for 15 deployments not yet in the DP Deployments Registry
 
-These are draft entries for the 15 deployments in the dataset that are in neither the [DP Deployments Registry](https://registry.opendp.org/deployments-registry/) nor its prototype, but already disclose enough for a Tier 2 or Tier 3 entry. They accompany the paper *Disclosure in Real-World Differential Privacy Deployments: A Checked Dataset and Comparison with the Public Registry* (Mohamad Mokadem, Northeastern University).
+These are draft entries for the 15 deployments in the dataset that are in neither the [DP Deployments Registry](https://registry.opendp.org/deployments-registry/) nor its test version, but already disclose enough for a Tier 2 or Tier 3 entry. They accompany the paper *Disclosure in Real-World Differential Privacy Deployments: A Checked Dataset and Comparison with the Public Registry* (Mohamad Mokadem, Northeastern University).
 
 ## How these entries were prepared
 
@@ -25,8 +25,8 @@ These are draft entries for the 15 deployments in the dataset that are in neithe
 | [D61](#d61) | U.S. Census Bureau | OnTheMap | 3 |
 | [D69](#d69) | Wikimedia Foundation | Wikipedia editor statistics (monthly) | 3 |
 | [D70](#d70) | Wikimedia Foundation | Wikipedia editor statistics (weekly) | 3 |
+| [D68](#d68) | Wikimedia Foundation | Russian editor information (one-off release) | 3 |
 | [D65](#d65) | Microsoft with IOM | Global Victim-Perpetrator Synthetic Dataset | 2 |
-| [D68](#d68) | Wikimedia Foundation | Russian editor information (one-off release) | 2 |
 | [D76](#d76) | UK Office for National Statistics | Differentially private synthetic linked 2011 Census and mortality data (Integrated Data Service) | 2 |
 | [D78](#d78) | Meta | Movement Distribution Maps | 2 |
 
@@ -492,6 +492,46 @@ Privacy loss grows if a person uses several accounts, projects or countries (Wik
 - Wikimedia Geoeditors Differential Privacy — Weekly README (screenshot provided Nov 2026)
 - Link: <https://analytics.wikimedia.org/published/datasets/geoeditors_weekly/00_README.html>
 
+## D68
+
+### Wikimedia Foundation: Russian editor information (one-off release)
+
+**My tier rating:** Tier 3
+
+#### Basic information (Tier 1)
+
+- **Name:** Russian editor information (one-off release)
+- **Data curator:** Wikimedia Foundation
+- **Type of data curator:** Non-profit
+- **Publication year:** 2023
+- **Still to be filled:** intended use; data product type; region; sector
+
+#### DP variant and privacy loss (Tier 2)
+
+- **DP variant:** Pure
+- **Privacy unit:** One editor account, per month
+- **Privacy parameters:** ε = 0.1
+- **Deployment model:** Central
+
+#### Tier 3 details
+
+Checked in Wikimedia's own Wikitech page. Unit: each account is sorted into exactly one activity bucket per month, so the release 'can guarantee account-month level privacy'. Accounting: 'for each account that someone uses, and for each month they use it, their worst-case privacy loss will increase by 0.1', with worked examples. Mechanism: 'Laplace noise (epsilon = 0.1, sensitivity = 1, noise scale = 10)', with a link to the code. Reasons: accuracy checked (error 'does not exceed 10%'), risk explained in a worst-case table, and 'the WMF Privacy Engineering and Legal teams have reviewed the potential risks of this release and accepted them'; no reason is given for ε = 0.1 itself. Counted as found for consistency with D14, where a reason for one setting was accepted. Source: Wikitech, Russian editor information (2022-23)
+
+- **Still to be filled:** data domain; unprotected quantities; trust assumptions; release type and its details; data source (static or dynamic); access type; post-processing
+
+#### Evidence from the organization's own documents
+
+Wikimedia (Wikitech page), exact words: data for Russia was taken from geoeditors_monthly with 'Laplace noise (epsilon = 0.1, sensitivity = 1, noise scale = 10)', and 'for each account that someone uses, and for each month they use it, their worst-case privacy loss will increase by 0.1.' Other sources: Desfontaines agrees on ε = 0.1
+
+#### Gaps
+
+A person with several accounts loses more privacy (Wikimedia gives this example). One-off release. No reason is given for choosing ε = 0.1 itself; the page only reports an accuracy check and a legal risk review
+
+#### Sources
+
+- Wikitech page on the release
+- Link: <https://wikitech.wikimedia.org/wiki/Russian_editor_information_(2022-23)>
+
 ---
 
 ## D65
@@ -517,7 +557,7 @@ Privacy loss grows if a person uses several accounts, projects or countries (Wik
 
 #### Tier 3 details
 
-Not all Tier 3 details are disclosed in the organization's own sources, so this entry is rated Tier 2.
+Checked in IOM's and Microsoft's own sources. Mechanism: Microsoft built 'a new approach to generating differentially private marginals' (counts of short combinations of attributes), then generated synthetic records from them; the CTDC page links to Microsoft's open-source Synthetic Data Showcase algorithm. Unit and accounting: only the dashboard pop-up says protection is per victim and that total privacy loss across releases is the sum of each budget, but that pop-up's text appears to describe a different dataset (see Gaps). Reasons: no reason is given for choosing ε = 12. So the Tier 3 details are not all found. Sources: CTDC dataset page; dashboard pop-up; Microsoft Research blog (Dec 8, 2022) Rated Tier 2.
 
 #### Evidence from the organization's own documents
 
@@ -533,44 +573,6 @@ The ε appears only in a dashboard pop-up whose text names 'The Global Synthetic
 - Link: <https://www.ctdatacollaborative.org/global-victim-perpetrator-synthetic-dataset>
 
 ---
-
-## D68
-
-### Wikimedia Foundation: Russian editor information (one-off release)
-
-**My tier rating:** Tier 2
-
-#### Basic information (Tier 1)
-
-- **Name:** Russian editor information (one-off release)
-- **Data curator:** Wikimedia Foundation
-- **Type of data curator:** Non-profit
-- **Publication year:** 2023
-- **Still to be filled:** intended use; data product type; region; sector
-
-#### DP variant and privacy loss (Tier 2)
-
-- **DP variant:** Pure
-- **Privacy unit:** One editor account, per month
-- **Privacy parameters:** ε = 0.1
-- **Deployment model:** Central
-
-#### Tier 3 details
-
-Not all Tier 3 details are disclosed in the organization's own sources, so this entry is rated Tier 2.
-
-#### Evidence from the organization's own documents
-
-Wikimedia (Wikitech page), exact words: data for Russia was taken from geoeditors_monthly with 'Laplace noise (epsilon = 0.1, sensitivity = 1, noise scale = 10)', and 'for each account that someone uses, and for each month they use it, their worst-case privacy loss will increase by 0.1.' Other sources: Desfontaines agrees on ε = 0.1
-
-#### Gaps
-
-A person with several accounts loses more privacy (Wikimedia gives this example). One-off release; Tier 3 detail not confirmed
-
-#### Sources
-
-- Wikitech page on the release
-- Link: <https://wikitech.wikimedia.org/wiki/Russian_editor_information_(2022-23)>
 
 ---
 

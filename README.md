@@ -26,8 +26,8 @@ using the three tiers of the public [DP Deployments Registry](https://registry.o
 
 - **78 deployments:** 49 from tech companies, 20 from government agencies and 9 from non-profits.
 - **One rule for every value:** a value is recorded only if the organization's own documents state it. Values that only appear in other sources are kept in the Notes column, with where they came from.
-- **Tiers:** 36 deployments reach Tier 3, 9 reach Tier 2 and 33 stay at Tier 1. Tier 2 needs all four details: privacy parameters, privacy unit, type of DP and deployment model. Tier 3 also needs a precise privacy unit, how privacy loss adds up, the mechanism and the reasons for the settings, all found in the organization's own sources.
-- **Registry comparison:** 38 deployments appear in the registry or its prototype, and 40 appear in neither. 15 of those 40 already disclose enough for Tier 2 or Tier 3.
+- **Tiers:** 37 deployments reach Tier 3, 8 reach Tier 2 and 33 stay at Tier 1. Tier 2 needs all four details: privacy parameters, privacy unit, type of DP and deployment model. Tier 3 also needs a precise privacy unit, how privacy loss adds up, the mechanism and the reasons for the settings, all found in the organization's own sources.
+- **Registry comparison:** 38 deployments appear in the registry or its test version, and 40 appear in neither. 15 of those 40 already disclose enough for Tier 2 or Tier 3.
 - **Gaps:** for every deployment, the Gaps column records the important information its sources leave out.
 - **Sources:** every row of the dataset has its own Source and Link columns.
 
